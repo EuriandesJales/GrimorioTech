@@ -7,19 +7,19 @@ tipo: mapa
 
 | É... | Vai para | Modelo |
 |---|---|---|
-| Ideia solta | `00-inbox` | nenhum |
-| Explicação de um conceito | `20-areas/<assunto>` | Nota |
-| Exercício | `20-areas/<assunto>/exercicios/001-nome` | Exercício |
-| Experimento para responder uma pergunta | `30-pocs/AAAA-MM-nome` | PoC |
-| Vídeo, link, curso, questões | `40-referencias` | Referência |
-| Ordem de estudo | `10-trilhas` | Trilha |
-| PDF de livro ou apostila | `50-livros` (privado), com ficha em `40-referencias` | Referência |
-| Rotina, nota diária, ideia pessoal | `60-privado` | Daily |
+| Ideia solta | `inbox` | nenhum |
+| Explicação de um conceito | `areas/<assunto>` | Nota |
+| Exercício | `areas/<assunto>/exercicios/001-nome` | Exercício |
+| Experimento para responder uma pergunta | `pocs/AAAA-MM-nome` | PoC |
+| Vídeo, link, curso, questões | `referencias` | Referência |
+| Ordem de estudo | `trilhas` | Trilha |
+| PDF de livro ou apostila | `livros` (privado), com ficha em `referencias` | Referência |
+| Rotina, nota diária, ideia pessoal | `privado` | Daily |
 
-**Assunto novo:** pasta em `20-areas` e uma nota com o nome dele, pelo modelo **Área**.
+**Assunto novo:** pasta em `areas` e uma nota com o nome dele, pelo modelo **Área**.
 
 > [!warning] Público e privado
-> `50-livros` e `60-privado` são repositórios à parte, que não aparecem no GitHub público. Nota pública nunca aponta para eles.
+> `livros` e `privado` são repositórios à parte, que não aparecem no GitHub público. Nota pública nunca aponta para eles.
 
 ## Fluxo
 1. Capturo no [[Inbox]].
@@ -46,5 +46,22 @@ Abra a mesma pasta no VS Code e aceite as extensões recomendadas. Com o Claude 
 - [ ] Sem livros ou apostilas de terceiros (guardo o link)
 - [ ] Imagens são minhas ou têm licença que permite
 
-## Plugins opcionais
-**Git** (sincronizar) e **Execute Code** (rodar blocos). Plugins que executam código rodam na sua máquina: leia antes de rodar.
+## Plugins
+
+O caderno funciona sem eles. O código fica fora do repositório público; só a lista dos ativos é salva.
+
+| Plugin | Para quê | Como usar |
+|---|---|---|
+| PDF++ | marcar trechos e criar links para a página do PDF | links de PDF só em notas privadas |
+| Spaced Repetition | cartões de memorização | `#flashcards/assunto` na nota e `pergunta::resposta` |
+| Omnisearch | busca que tolera erros | `Ctrl+P` → Omnisearch |
+| Linter | arrumar a formatação | `Ctrl+P` → Linter: Lint the current file |
+| Calendar | abrir ou criar a nota do dia | painel da direita |
+| Various Complements | sugerir links e palavras | aparece ao digitar |
+| Excalidraw | desenhos à mão | nascem em `inbox`, que é público |
+| Execute Code | rodar Python e Bash na nota | botão **Run**, na visualização de leitura |
+| Highlightr | marca-texto colorido | selecionar o texto e usar `Ctrl+P` |
+| Code Styler | visual dos blocos de código | automático |
+
+> [!warning]
+> O Execute Code roda de verdade na máquina. Leia o bloco antes de clicar.

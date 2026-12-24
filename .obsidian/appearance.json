@@ -1,5 +1,7 @@
 {
   "enabledCssSnippets": [
     "trilha"
-  ]
+  ],
+  "showRibbon": true,
+  "cssTheme": "Things"
 }
