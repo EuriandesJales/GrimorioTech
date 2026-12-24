@@ -1,3 +1,7 @@
+# Repositórios privados aninhados: nunca publicar
+/50-livros/
+/60-privado/
+
 # Obsidian: estado local de cada máquina
 .obsidian/workspace*.json
 .obsidian/plugins/*/data.json
