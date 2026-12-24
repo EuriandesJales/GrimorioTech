@@ -2,7 +2,7 @@
 
 Oi! Que bom ter você por aqui. 😄
 
-Este é o meu caderno aberto de **redes, Linux, segurança, programação** (Python, Rust, Bash, PowerShell) e tudo o mais que eu resolver aprender. São notas, explicações, exercícios, provas de conceito, diagramas e referências, escritos do jeito que **eu** entendo e assimilo as coisas.
+Este é o meu caderno aberto de **redes, Linux, segurança, programação** (Python, Java, Web, Rust, Bash, PowerShell) e tudo o mais que eu resolver aprender. São notas, explicações, exercícios, provas de conceito, diagramas e referências, escritos do jeito que **eu** entendo e assimilo as coisas.
 
 Se isso ajudar você a estudar também, já valeu. Pegue o que quiser e aprenda junto! 💜
 

@@ -13,8 +13,13 @@ tipo: mapa
 | Experimento para responder uma pergunta | `30-pocs/AAAA-MM-nome` | PoC |
 | Vídeo, link, curso, questões | `40-referencias` | Referência |
 | Ordem de estudo | `10-trilhas` | Trilha |
+| PDF de livro ou apostila | `50-livros` (privado), com ficha em `40-referencias` | Referência |
+| Rotina, nota diária, ideia pessoal | `60-privado` | Daily |
 
 **Assunto novo:** pasta em `20-areas` e uma nota com o nome dele, pelo modelo **Área**.
+
+> [!warning] Público e privado
+> `50-livros` e `60-privado` são repositórios à parte, que não aparecem no GitHub público. Nota pública nunca aponta para eles.
 
 ## Fluxo
 1. Capturo no [[Inbox]].

@@ -10,6 +10,7 @@
   "properties": true,
   "page-preview": true,
   "templates": true,
+  "daily-notes": true,
   "note-composer": true,
   "command-palette": true,
   "editor-status": true,
