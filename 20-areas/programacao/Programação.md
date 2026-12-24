@@ -5,6 +5,12 @@ tipo: mapa
 
 Conceitos que valem em qualquer linguagem: lógica, POO, estruturas de dados.
 
+## Por tema
+
+- **Projetos:** [[Estrutura de pastas de projetos]] · [[Metodologias ágeis]]
+
+## Tudo desta área
+
 ```base
 filters:
   and:
