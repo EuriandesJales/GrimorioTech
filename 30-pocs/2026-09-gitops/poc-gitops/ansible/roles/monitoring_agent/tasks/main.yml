@@ -1,0 +1,48 @@
+---
+- name: Verificar se node_exporter já está instalado (idempotência)
+  ansible.builtin.stat:
+    path: /usr/local/bin/node_exporter
+  register: node_exporter_bin
+
+- name: Baixar e instalar node_exporter
+  when: not node_exporter_bin.stat.exists
+  block:
+    - name: Baixar binário node_exporter
+      ansible.builtin.get_url:
+        url: "https://github.com/prometheus/node_exporter/releases/download/v1.8.2/node_exporter-1.8.2.linux-amd64.tar.gz"
+        dest: /tmp/node_exporter.tar.gz
+        mode: "0644"
+        checksum: "sha256:{{ node_exporter_sha256 }}"
+
+    - name: Extrair binário
+      ansible.builtin.unarchive:
+        src: /tmp/node_exporter.tar.gz
+        dest: /tmp
+        remote_src: true
+
+    - name: Instalar binário em /usr/local/bin
+      ansible.builtin.copy:
+        src: /tmp/node_exporter-1.8.2.linux-amd64/node_exporter
+        dest: /usr/local/bin/node_exporter
+        mode: "0755"
+        remote_src: true
+
+- name: Criar usuário de sistema dedicado
+  ansible.builtin.user:
+    name: node_exporter
+    system: true
+    shell: /usr/sbin/nologin
+    create_home: false
+
+- name: Criar unit systemd do node_exporter
+  ansible.builtin.template:
+    src: node_exporter.service.j2
+    dest: /etc/systemd/system/node_exporter.service
+    mode: "0644"
+  notify: recarregar systemd e reiniciar node_exporter
+
+- name: Garantir node_exporter habilitado e ativo
+  ansible.builtin.service:
+    name: node_exporter
+    state: started
+    enabled: true

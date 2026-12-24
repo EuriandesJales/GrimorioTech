@@ -1,0 +1,67 @@
+name: ansible
+
+on:
+  pull_request:
+    paths: ["ansible/**"]
+  push:
+    branches: [main]
+    paths: ["ansible/**"]
+
+jobs:
+  lint-and-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ansible
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: |
+          pip install ansible ansible-lint molecule molecule-plugins[docker]
+          ansible-galaxy collection install amazon.aws community.general ansible.posix
+
+      - name: ansible-lint (gate de qualidade/estilo)
+        run: ansible-lint playbook.yml roles/
+
+      - name: Syntax check do playbook
+        run: ansible-playbook playbook.yml --syntax-check -i inventory/aws_ec2.yml
+
+      - name: Molecule (testa idempotência das roles em containers efêmeros)
+        run: |
+          for role in roles/*/; do
+            if [ -d "${role}molecule" ]; then
+              (cd "$role" && molecule test)
+            fi
+          done
+
+  # A aplicação real do playbook contra os nós de produção roda como job
+  # separado, disparado manualmente ou logo após o job "apply" do
+  # workflow terraform.yml concluir (workflow_run), nunca automaticamente
+  # a cada PR — reduz o raio de explosão de um lint que passe mas erre.
+  apply:
+    needs: lint-and-check
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: ansible
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ansible
+      - name: Rodar playbook (modo --check primeiro, como gate de segurança)
+        env:
+          ANSIBLE_VAULT_PASSWORD: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
+        run: |
+          echo "$ANSIBLE_VAULT_PASSWORD" > .vault_pass
+          ansible-playbook playbook.yml -i inventory/aws_ec2.yml --check --diff --vault-password-file .vault_pass
+          ansible-playbook playbook.yml -i inventory/aws_ec2.yml --vault-password-file .vault_pass
+          rm -f .vault_pass

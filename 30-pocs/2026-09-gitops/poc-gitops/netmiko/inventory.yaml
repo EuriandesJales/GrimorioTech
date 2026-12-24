@@ -1,0 +1,35 @@
+# Dispositivos de laboratório (VyOS/FRRouting emulados via containerlab/EVE-NG).
+# Credenciais nunca ficam aqui: são resolvidas em runtime via Vault
+# (path secret/data/poc-gitops/network/<hostname>).
+devices:
+  - name: vyos-core-01
+    device_type: vyos
+    host: 10.30.0.11
+    vault_path: secret/data/poc-gitops/network/vyos-core-01
+    desired_state:
+      hostname: vyos-core-01
+      interfaces:
+        - name: eth1
+          description: "uplink-to-eks-nodes"
+          address: "10.30.1.1/24"
+      bgp:
+        asn: 65001
+        neighbors:
+          - address: "10.30.1.2"
+            remote_asn: 65002
+
+  - name: frr-edge-01
+    device_type: linux   # netmiko usa driver 'linux' + vtysh para FRR
+    host: 10.30.0.12
+    vault_path: secret/data/poc-gitops/network/frr-edge-01
+    desired_state:
+      hostname: frr-edge-01
+      interfaces:
+        - name: eth2
+          description: "uplink-to-vyos-core-01"
+          address: "10.30.1.2/24"
+      bgp:
+        asn: 65002
+        neighbors:
+          - address: "10.30.1.1"
+            remote_asn: 65001

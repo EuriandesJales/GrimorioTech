@@ -1,0 +1,22 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+backend.hcl
+crash.log
+
+# Ansible
+*.retry
+.vault_pass
+ansible/.ansible_facts_cache/
+
+# Python / Netmiko
+__pycache__/
+*.pyc
+.venv/
+
+# Genéricos
+.DS_Store
+*.log

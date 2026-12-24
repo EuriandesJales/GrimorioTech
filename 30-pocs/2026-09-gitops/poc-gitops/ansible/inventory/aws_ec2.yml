@@ -1,0 +1,16 @@
+# Inventário dinâmico: descobre os worker nodes criados pelo Terraform via
+# a tag kubernetes.io/cluster/<cluster_name>, eliminando qualquer lista
+# estática de IPs (fonte de verdade permanece sendo a infraestrutura real).
+plugin: amazon.aws.aws_ec2
+regions:
+  - us-east-1
+filters:
+  "tag:kubernetes.io/cluster/poc-gitops": "shared"
+  instance-state-name: running
+keyed_groups:
+  - key: tags.Role | default('worker')
+    prefix: role
+hostnames:
+  - private-ip-address
+compose:
+  ansible_host: private_ip_address

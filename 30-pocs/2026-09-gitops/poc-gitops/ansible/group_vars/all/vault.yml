@@ -1,0 +1,8 @@
+$ANSIBLE_VAULT;1.1;AES256
+# Arquivo real é gerado com `ansible-vault encrypt group_vars/all/vault.yml`.
+# Nunca commitar em texto claro. Chave de vault é injetada no runner de CI
+# via OIDC + Vault (campo `ANSIBLE_VAULT_PASSWORD`), nunca hardcoded.
+#
+# Conteúdo de exemplo (antes de criptografar):
+#   vault_node_exporter_token: "<token gerado dinamicamente pelo Vault>"
+#   vault_ssh_hardening_admin_pubkey: "<chave pública do operador>"

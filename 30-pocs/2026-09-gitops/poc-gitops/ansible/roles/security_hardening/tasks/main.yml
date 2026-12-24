@@ -1,0 +1,46 @@
+---
+# Subconjunto CIS-like, mantido enxuto para a PoC.
+- name: Desabilitar login SSH por senha (somente chave)
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^#?PasswordAuthentication"
+    line: "PasswordAuthentication no"
+    validate: "sshd -t -f %s"
+  notify: reiniciar sshd
+
+- name: Desabilitar login root via SSH
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^#?PermitRootLogin"
+    line: "PermitRootLogin no"
+    validate: "sshd -t -f %s"
+  notify: reiniciar sshd
+
+- name: Garantir firewall (ufw) instalado
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+
+- name: Política padrão de negação de entrada
+  community.general.ufw:
+    direction: incoming
+    policy: deny
+
+- name: Permitir apenas SSH e portas do kubelet/CNI
+  community.general.ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+  loop:
+    - "22"
+    - "10250"
+
+- name: Habilitar ufw
+  community.general.ufw:
+    state: enabled
+
+- name: Garantir auditd rodando (rastreabilidade — requisito DevSecOps)
+  ansible.builtin.service:
+    name: auditd
+    state: started
+    enabled: true

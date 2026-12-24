@@ -1,0 +1,4 @@
+set protocols bgp {{ bgp.asn }} parameters router-id '{{ router_id }}'
+{% for neighbor in bgp.neighbors %}
+set protocols bgp {{ bgp.asn }} neighbor {{ neighbor.address }} remote-as '{{ neighbor.remote_asn }}'
+{% endfor %}

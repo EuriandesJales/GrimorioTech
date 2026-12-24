@@ -1,0 +1,41 @@
+name: gitops-sync-check
+
+# Este workflow NUNCA executa `kubectl apply` ou `argocd app sync`.
+# Ele apenas valida que o que está no Git é sintaticamente correto e
+# mostra o diff que o ArgoCD produzirá — a aplicação real do estado é
+# feita exclusivamente pelo controlador ArgoCD (pull-based), dentro do
+# cluster, com suas próprias credenciais com escopo mínimo.
+on:
+  pull_request:
+    paths: ["kubernetes/**"]
+
+jobs:
+  validate-manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar kustomize e kubeconform
+        run: |
+          curl -sL "https://github.com/kubernetes-sigs/kustomize/releases/latest/download/kustomize_linux_amd64.tar.gz" | tar xz
+          sudo mv kustomize /usr/local/bin/
+          curl -sL "https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz" | tar xz
+          sudo mv kubeconform /usr/local/bin/
+
+      - name: kustomize build (garante que os overlays renderizam)
+        run: kustomize build kubernetes/manifests/sample-app > /tmp/rendered.yaml
+
+      - name: kubeconform (valida contra o schema do Kubernetes)
+        run: kubeconform -strict -summary /tmp/rendered.yaml
+
+      - name: Validar Applications do ArgoCD (schema)
+        run: kubeconform -strict -summary kubernetes/argocd/apps/*.yaml kubernetes/argocd/bootstrap/*.yaml
+
+      - name: argocd app diff (somente leitura — mostra o que vai mudar)
+        env:
+          ARGOCD_AUTH_TOKEN: ${{ secrets.ARGOCD_AUTH_TOKEN }}
+        run: |
+          curl -sSL -o argocd https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
+          chmod +x argocd && sudo mv argocd /usr/local/bin/
+          argocd app diff sample-app --server argocd.internal.example.com \
+            --auth-token "$ARGOCD_AUTH_TOKEN" --local kubernetes/manifests/sample-app || true

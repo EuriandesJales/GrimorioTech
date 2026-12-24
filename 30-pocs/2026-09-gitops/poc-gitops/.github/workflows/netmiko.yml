@@ -1,0 +1,63 @@
+name: netmiko
+
+on:
+  pull_request:
+    paths: ["netmiko/**"]
+  push:
+    branches: [main]
+    paths: ["netmiko/**"]
+  schedule:
+    - cron: "0 */6 * * *"   # auditoria periódica de drift de rede (fora de PRs)
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: netmiko
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt black flake8 pytest
+
+      - name: black (formatação)
+        run: black --check .
+
+      - name: flake8 (lint)
+        run: flake8 --max-line-length=120 .
+
+      - name: Testes unitários (lógica de diff/idempotência)
+        run: pytest tests/ -v
+
+  audit-network-state:
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    environment: network-lab   # runner com rota até o lab de rede + acesso ao Vault
+    defaults:
+      run:
+        working-directory: netmiko
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Autenticar no Vault (AppRole)
+        env:
+          VAULT_ADDR: ${{ secrets.VAULT_ADDR }}
+          VAULT_ROLE_ID: ${{ secrets.VAULT_ROLE_ID }}
+          VAULT_SECRET_ID: ${{ secrets.VAULT_SECRET_ID }}
+        run: |
+          VAULT_TOKEN=$(vault write -field=token auth/approle/login \
+            role_id="$VAULT_ROLE_ID" secret_id="$VAULT_SECRET_ID")
+          echo "VAULT_TOKEN=$VAULT_TOKEN" >> "$GITHUB_ENV"
+
+      - name: Auditar estado de rede (não aplica — apenas reporta drift)
+        run: python network_state_manager.py --inventory inventory.yaml --mode audit
+
+      # Convergência real (--mode apply) roda como job manual (workflow_dispatch)
+      # separado, nunca automaticamente a partir de um schedule ou PR.

@@ -1,0 +1,6 @@
+---
+- name: recarregar systemd e reiniciar node_exporter
+  ansible.builtin.systemd:
+    daemon_reload: true
+    name: node_exporter
+    state: restarted

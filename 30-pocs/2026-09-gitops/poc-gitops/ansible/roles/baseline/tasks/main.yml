@@ -1,0 +1,49 @@
+---
+- name: Atualizar cache de pacotes
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_os_family == "Debian"
+
+- name: Garantir pacotes base instalados
+  ansible.builtin.apt:
+    name:
+      - chrony
+      - auditd
+      - curl
+      - unattended-upgrades
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Garantir NTP (chrony) ativo e habilitado
+  ansible.builtin.service:
+    name: chrony
+    state: started
+    enabled: true
+
+- name: Aplicar sysctl endurecido (kernel networking)
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    sysctl_set: true
+    state: present
+    reload: true
+  loop:
+    - { key: "net.ipv4.conf.all.rp_filter", value: "1" }
+    - { key: "net.ipv4.icmp_echo_ignore_broadcasts", value: "1" }
+    - { key: "kernel.randomize_va_space", value: "2" }
+  notify: reiniciar sysctl
+
+- name: Garantir usuário operacional não-root com sudo restrito
+  ansible.builtin.user:
+    name: "opsuser"
+    groups: sudo
+    shell: /bin/bash
+    create_home: true
+    state: present
+
+- name: Instalar chave pública SSH do operador (vault)
+  ansible.posix.authorized_key:
+    user: opsuser
+    key: "{{ vault_ssh_hardening_admin_pubkey }}"
+    state: present

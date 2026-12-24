@@ -1,0 +1,22 @@
+---
+# Camada 2 — Estado desejado do SO dos nós (idempotente).
+# Executado logo após o Terraform reportar os nós como "Ready" no EKS.
+- name: Convergir baseline de SO dos nós do cluster
+  hosts: all
+  become: true
+  gather_facts: true
+  vars_files:
+    - group_vars/all/vault.yml   # segredos criptografados via ansible-vault
+
+  roles:
+    - role: baseline
+      tags: [baseline]
+    - role: security_hardening
+      tags: [security]
+    - role: monitoring_agent
+      tags: [monitoring]
+
+  post_tasks:
+    - name: Confirmar estado convergido (idempotência)
+      ansible.builtin.debug:
+        msg: "Host {{ inventory_hostname }} convergido — nenhuma ação adicional necessária em re-execuções."
