@@ -3,7 +3,7 @@ tipo: mapa
 ---
 # 💬 Linguagens
 
-[[Python]] · [[Rust]] · [[Bash]] · [[PowerShell]]
+[[Python]] · [[Rust]] · [[Bash]] · [[PowerShell]] · [[Java]] · [[Web]]
 
 ```base
 filters:

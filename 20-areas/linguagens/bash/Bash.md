@@ -5,6 +5,13 @@ tipo: mapa
 
 Scripts e pipelines no terminal.
 
+## Por tema
+
+- **Sintaxe:** [[Glossário de Bash]]
+- **Scripts:** [[Scripts de Linux]] · [[Scripts de redes]] · [[Scripts de segurança]]
+
+## Tudo desta área
+
 ```base
 filters:
   and:
