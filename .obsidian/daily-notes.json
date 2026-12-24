@@ -1,5 +1,5 @@
 {
-  "folder": "60-privado/daily",
+  "folder": "privado/daily",
   "format": "YYYY-MM-DD",
-  "template": "60-privado/modelos/Daily"
+  "template": "privado/modelos/Daily"
 }

@@ -1,17 +1,17 @@
 filters:
   and:
-    - 'file.ext == "md"'
+    - file.ext == "md"
     - not:
         - file.inFolder("_sistema")
-        - file.inFolder("50-livros")
-        - file.inFolder("60-privado")
+        - file.inFolder("livros")
+        - file.inFolder("privado")
 views:
   - type: table
     name: Para revisar
     filters:
       and:
-        - 'tipo == "nota"'
-        - 'revisar_em <= today()'
+        - tipo == "nota"
+        - revisar_em <= today()
     order:
       - file.name
       - area
@@ -21,7 +21,7 @@ views:
     name: Rascunhos
     filters:
       and:
-        - 'status == "rascunho"'
+        - status == "rascunho"
     order:
       - file.name
       - area
@@ -30,7 +30,7 @@ views:
     name: Mexi na semana
     filters:
       and:
-        - 'file.mtime > now() - "1 week"'
+        - file.mtime > now() - "1 week"
     order:
       - file.name
       - file.folder

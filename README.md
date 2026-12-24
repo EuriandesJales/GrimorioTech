@@ -23,10 +23,10 @@ Use uma versão recente do Obsidian, pois os painéis usam o recurso **Bases**. 
 
 | Pasta | Conteúdo |
 |---|---|
-| `10-trilhas` | Roteiros: o que estudar, em que ordem e quanto já foi |
-| `20-areas` | O conhecimento, separado por assunto |
-| `30-pocs` | Provas de conceito |
-| `40-referencias` | Vídeos, textos, questões e links |
+| `trilhas` | Roteiros: o que estudar, em que ordem e quanto já foi |
+| `areas` | O conhecimento, separado por assunto |
+| `pocs` | Provas de conceito |
+| `referencias` | Vídeos, textos, questões e links |
 
 ## Licença
 

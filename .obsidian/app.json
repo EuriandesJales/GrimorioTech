@@ -3,6 +3,6 @@
   "attachmentFolderPath": "./anexos",
   "alwaysUpdateLinks": true,
   "newFileLocation": "folder",
-  "newFileFolderPath": "00-inbox",
+  "newFileFolderPath": "inbox",
   "showUnsupportedFiles": true
 }

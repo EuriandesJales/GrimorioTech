@@ -27,10 +27,10 @@ Ideia em uma frase, analogia, como funciona (Mermaid), exemplo que roda, armadil
 - Testes de segurança só em laboratório próprio ou autorizado.
 
 ## Público e privado
-- `50-livros/` (PDFs) e `60-privado/` (daily, rotina, brainstorm) são repositórios Git próprios e privados, ignorados pelo público.
+- `livros/` (PDFs) e `privado/` (daily, rotina, brainstorm) são repositórios Git próprios e privados, ignorados pelo público.
 - Nota privada pode apontar para pública. **Nunca o contrário**, nem em `Mapa.canvas` ou nos marcadores: o título já revela o conteúdo.
-- Livro novo: PDF em `50-livros`, linha em `50-livros/Livros.md` e ficha pública em `40-referencias`, sem citar o arquivo.
-- Ideia pessoal vai para `60-privado/brainstorm`, não para o `00-inbox`, que é público.
+- Livro novo: PDF em `livros`, linha em `livros/Livros.md` e ficha pública em `referencias`, sem citar o arquivo.
+- Ideia pessoal vai para `privado/brainstorm`, não para o `inbox`, que é público.
 - Buscas comuns pulam pastas ignoradas pelo Git. Para achar algo privado, procure direto nessas pastas.
 
 ## Organização

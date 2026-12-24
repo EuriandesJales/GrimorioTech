@@ -3,7 +3,7 @@ tipo: mapa
 ---
 # 🛤️ Trilhas
 
-Uma trilha é a **ordem** de estudo. Ela só aponta para as notas; o conhecimento mora em `20-areas`.
+Uma trilha é a **ordem** de estudo. Ela só aponta para as notas; o conhecimento mora em `areas`.
 
 - [[CCST Cybersecurity]]
 - [[Programação para Redes]]
