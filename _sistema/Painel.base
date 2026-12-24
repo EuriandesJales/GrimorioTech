@@ -3,8 +3,7 @@ filters:
     - file.ext == "md"
     - not:
         - file.inFolder("_sistema")
-        - file.inFolder("livros")
-        - file.inFolder("privado")
+        - file.inFolder("Estudos-privados")
 views:
   - type: table
     name: Para revisar

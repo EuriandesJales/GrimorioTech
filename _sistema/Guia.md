@@ -13,13 +13,13 @@ tipo: mapa
 | Experimento para responder uma pergunta | `pocs/AAAA-MM-nome` | PoC |
 | Vídeo, link, curso, questões | `referencias` | Referência |
 | Ordem de estudo | `trilhas` | Trilha |
-| PDF de livro ou apostila | `livros` (privado), com ficha em `referencias` | Referência |
-| Rotina, nota diária, ideia pessoal | `privado` | Daily |
+| PDF de livro ou apostila | `Estudos-privados/livros`, com ficha em `referencias` | Referência |
+| Rotina, nota diária, ideia pessoal | `Estudos-privados` | Daily |
 
 **Assunto novo:** pasta em `areas` e uma nota com o nome dele, pelo modelo **Área**.
 
 > [!warning] Público e privado
-> `livros` e `privado` são repositórios à parte, que não aparecem no GitHub público. Nota pública nunca aponta para eles.
+> `Estudos-privados` é um repositório à parte, que não aparece no GitHub público. Nota pública nunca aponta para ele.
 
 ## Fluxo
 1. Capturo no [[Inbox]].

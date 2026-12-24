@@ -1,4 +1,4 @@
-# 🚀 Minha Trilha de Estudos
+# 🚀 Estudos
 
 Oi! Que bom ter você por aqui. 😄
 

@@ -1,7 +1,8 @@
-# Repositórios privados aninhados: nunca publicar
+# Repositório privado aninhado: nunca publicar
+/Estudos-privados/
+# nomes antigos, caso o Obsidian aberto recrie as pastas
 /livros/
 /privado/
-# nomes antigos, caso o Obsidian aberto recrie as pastas
 /50-livros/
 /60-privado/
 
