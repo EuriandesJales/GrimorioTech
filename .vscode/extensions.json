@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "foam.foam-vscode",
+    "bierner.markdown-mermaid",
+    "davidanson.vscode-markdownlint",
+    "ms-python.python",
+    "rust-lang.rust-analyzer",
+    "ms-vscode.powershell",
+    "timonwong.shellcheck",
+    "anthropic.claude-code"
+  ]
+}

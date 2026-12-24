@@ -1,0 +1,22 @@
+# Obsidian: estado local de cada máquina
+.obsidian/workspace*.json
+.obsidian/plugins/*/data.json
+.trash/
+
+# Segredos
+.env
+*.pem
+*.key
+*.ovpn
+id_rsa
+id_ed25519
+
+# Python e Rust
+__pycache__/
+.venv/
+target/
+
+# Arquivos grandes ou de terceiros (para um PDF seu: git add -f arquivo.pdf)
+*.pdf
+*.mp4
+.DS_Store

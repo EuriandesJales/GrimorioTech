@@ -1,0 +1,11 @@
+{
+  "files.eol": "\n",
+  "editor.wordWrap": "on",
+  "markdown.copyFiles.destination": {
+    "**/*.md": "anexos/"
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/target": true
+  }
+}

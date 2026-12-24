@@ -1,0 +1,30 @@
+/* Trilha de Estudos: funciona no tema claro e no escuro */
+.markdown-rendered h1 {
+  border-bottom: 2px solid var(--interactive-accent);
+  padding-bottom: 0.25em;
+}
+.markdown-rendered h2 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.2em;
+}
+.callout {
+  border-radius: 10px;
+  border-left: 4px solid rgb(var(--callout-color));
+}
+.callout[data-callout="analogia"] {
+  --callout-color: 163, 113, 247;
+  --callout-icon: lucide-lightbulb;
+}
+.callout[data-callout="armadilha"] {
+  --callout-color: 240, 136, 62;
+  --callout-icon: lucide-alert-triangle;
+}
+.markdown-rendered pre {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+}
+.markdown-rendered thead th { background: var(--background-secondary); }
+.markdown-rendered img { border-radius: 8px; }
+.markdown-rendered .mermaid { text-align: center; }
+.inicio .markdown-rendered table,
+.inicio.markdown-rendered table { width: 100%; }

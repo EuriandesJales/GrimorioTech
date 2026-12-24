@@ -1,0 +1,46 @@
+{
+  "colorGroups": [
+    {
+      "query": "path:20-areas/redes",
+      "color": {
+        "a": 1,
+        "rgb": 3909631
+      }
+    },
+    {
+      "query": "path:20-areas/linux",
+      "color": {
+        "a": 1,
+        "rgb": 4177775
+      }
+    },
+    {
+      "query": "path:20-areas/seguranca",
+      "color": {
+        "a": 1,
+        "rgb": 15029067
+      }
+    },
+    {
+      "query": "path:20-areas/programacao",
+      "color": {
+        "a": 1,
+        "rgb": 10711543
+      }
+    },
+    {
+      "query": "path:20-areas/linguagens",
+      "color": {
+        "a": 1,
+        "rgb": 14922561
+      }
+    },
+    {
+      "query": "path:20-areas/ferramentas",
+      "color": {
+        "a": 1,
+        "rgb": 15763518
+      }
+    }
+  ]
+}

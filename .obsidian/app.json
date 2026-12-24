@@ -1,0 +1,8 @@
+{
+  "newLinkFormat": "shortest",
+  "attachmentFolderPath": "./anexos",
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "00-inbox",
+  "showUnsupportedFiles": true
+}

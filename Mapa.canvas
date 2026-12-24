@@ -1,0 +1,123 @@
+{
+  "nodes": [
+    {
+      "id": "inicio",
+      "type": "file",
+      "file": "Início.md",
+      "x": -200,
+      "y": -150,
+      "width": 400,
+      "height": 300
+    },
+    {
+      "id": "a0",
+      "type": "file",
+      "file": "20-areas/redes/Redes.md",
+      "x": -760,
+      "y": -420,
+      "width": 360,
+      "height": 200,
+      "color": "5"
+    },
+    {
+      "id": "a1",
+      "type": "file",
+      "file": "20-areas/linux/Linux.md",
+      "x": -180,
+      "y": -520,
+      "width": 360,
+      "height": 200,
+      "color": "4"
+    },
+    {
+      "id": "a2",
+      "type": "file",
+      "file": "20-areas/seguranca/Segurança.md",
+      "x": 400,
+      "y": -420,
+      "width": 360,
+      "height": 200,
+      "color": "1"
+    },
+    {
+      "id": "a3",
+      "type": "file",
+      "file": "20-areas/programacao/Programação.md",
+      "x": -760,
+      "y": 220,
+      "width": 360,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "a4",
+      "type": "file",
+      "file": "20-areas/linguagens/Linguagens.md",
+      "x": -180,
+      "y": 320,
+      "width": 360,
+      "height": 200,
+      "color": "3"
+    },
+    {
+      "id": "a5",
+      "type": "file",
+      "file": "20-areas/ferramentas/Ferramentas.md",
+      "x": 400,
+      "y": 220,
+      "width": 360,
+      "height": 200,
+      "color": "2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "fromNode": "inicio",
+      "fromSide": "top",
+      "toNode": "a0",
+      "toSide": "bottom",
+      "color": "5"
+    },
+    {
+      "id": "e1",
+      "fromNode": "inicio",
+      "fromSide": "top",
+      "toNode": "a1",
+      "toSide": "bottom",
+      "color": "4"
+    },
+    {
+      "id": "e2",
+      "fromNode": "inicio",
+      "fromSide": "top",
+      "toNode": "a2",
+      "toSide": "bottom",
+      "color": "1"
+    },
+    {
+      "id": "e3",
+      "fromNode": "inicio",
+      "fromSide": "bottom",
+      "toNode": "a3",
+      "toSide": "top",
+      "color": "6"
+    },
+    {
+      "id": "e4",
+      "fromNode": "inicio",
+      "fromSide": "bottom",
+      "toNode": "a4",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "e5",
+      "fromNode": "inicio",
+      "fromSide": "bottom",
+      "toNode": "a5",
+      "toSide": "top",
+      "color": "2"
+    }
+  ]
+}

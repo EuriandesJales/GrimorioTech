@@ -1,0 +1,10 @@
+{
+  "types": {
+    "criado": "date",
+    "revisar_em": "date",
+    "fim": "date",
+    "tags": "tags",
+    "aliases": "aliases",
+    "cssclasses": "multitext"
+  }
+}
