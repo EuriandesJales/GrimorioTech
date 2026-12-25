@@ -25,7 +25,7 @@ tags:
 ## Projetos que cresceram
 
 - [linux-bootstrap](https://github.com/EuriandesJales/linux-bootstrap): preparação de ambiente de desenvolvimento
-- [security-hardening-toolkit](https://github.com/EuriandesJales/security-hardening-toolkit): instalação e configuração de segurança
+- [ProtegoLinux](https://github.com/EuriandesJales/ProtegoLinux): instalação e configuração de segurança
 
 ## Ligações
 
