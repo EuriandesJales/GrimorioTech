@@ -1,3 +1,8 @@
+<img src="_sistema/imagens/banner.webp" alt="GrimorioTech" width="100%">
+
+![Obsidian](https://img.shields.io/badge/Obsidian-211A3D?style=flat-square&logo=obsidian&logoColor=A78BFA)
+[![Licença MIT](https://img.shields.io/badge/Licença-MIT-A78BFA?style=flat-square&labelColor=211A3D)](LICENSE)
+
 # 🚀 GrimorioTech
 
 Oi! Que bom ter você por aqui. 😄
@@ -12,7 +17,7 @@ As notas foram feitas para o **Obsidian**. No site do GitHub os links e painéis
 
 1. Instale o Obsidian (é gratuito): <https://obsidian.md/download>
 2. Baixe este repositório:
-   - com Git: `git clone <endereço-deste-repositório>`
+   - com Git: `git clone https://github.com/EuriandesJales/GrimorioTech.git`
    - sem Git: botão verde **Code** → **Download ZIP**, e depois extraia a pasta.
 3. No Obsidian, escolha **Abrir pasta como cofre** (*Open folder as vault*) e selecione a pasta do repositório.
 4. Abra a nota **Início**. Ela está nos marcadores (*Bookmarks*).

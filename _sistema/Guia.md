@@ -13,13 +13,8 @@ tipo: mapa
 | Experimento para responder uma pergunta | `pocs/AAAA-MM-nome` | PoC |
 | Vídeo, link, curso, questões | `referencias` | Referência |
 | Ordem de estudo | `trilhas` | Trilha |
-| PDF de livro ou apostila | `GrimorioSelado/livros`, com ficha em `referencias` | Referência |
-| Rotina, nota diária, ideia pessoal | `GrimorioSelado` | Daily |
 
 **Assunto novo:** pasta em `areas` e uma nota com o nome dele, pelo modelo **Área**.
-
-> [!warning] Público e privado
-> `GrimorioSelado` é um repositório à parte, que não aparece no GitHub público. Nota pública nunca aponta para ele.
 
 ## Fluxo
 1. Capturo no [[Inbox]].

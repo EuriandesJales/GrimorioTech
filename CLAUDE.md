@@ -26,18 +26,10 @@ Ideia em uma frase, analogia, como funciona (Mermaid), exemplo que roda, armadil
 - Comandos que apagam ou alteram o sistema levam um aviso.
 - Testes de segurança só em laboratório próprio ou autorizado.
 
-## Público e privado
-- `GrimorioSelado/` é um repositório Git próprio e privado, ignorado pelo público. Guarda `livros` (PDFs) e as anotações privadas (daily, rotina, brainstorm).
-- Nota privada pode apontar para pública. **Nunca o contrário**, nem em `Mapa.canvas` ou nos marcadores: o título já revela o conteúdo.
-- Livro novo: PDF em `GrimorioSelado/livros`, linha em `Livros.md`, na mesma pasta, e ficha pública em `referencias`, sem citar o arquivo.
-- Ideia pessoal vai para `GrimorioSelado/brainstorm`, não para o `inbox`, que é público.
-- Buscas comuns pulam pastas ignoradas pelo Git. Para achar algo privado, procure direto em `GrimorioSelado`.
-
 ## Organização
 - Nota nova: ligue à área, às notas relacionadas e acrescente na lista "Por tema" da área.
 - Nomes de nota são únicos no caderno inteiro.
 
 ## Git
-- Confira em qual dos dois repositórios está antes do commit.
 - Commit e push só quando eu pedir.
 - Mensagem no formato `area: o que mudou`.
