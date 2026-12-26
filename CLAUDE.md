@@ -27,11 +27,11 @@ Ideia em uma frase, analogia, como funciona (Mermaid), exemplo que roda, armadil
 - Testes de segurança só em laboratório próprio ou autorizado.
 
 ## Público e privado
-- `Estudos-privados/` é um repositório Git próprio e privado, ignorado pelo público. Guarda `livros` (PDFs) e as anotações privadas (daily, rotina, brainstorm).
+- `GrimorioSelado/` é um repositório Git próprio e privado, ignorado pelo público. Guarda `livros` (PDFs) e as anotações privadas (daily, rotina, brainstorm).
 - Nota privada pode apontar para pública. **Nunca o contrário**, nem em `Mapa.canvas` ou nos marcadores: o título já revela o conteúdo.
-- Livro novo: PDF em `Estudos-privados/livros`, linha em `Livros.md`, na mesma pasta, e ficha pública em `referencias`, sem citar o arquivo.
-- Ideia pessoal vai para `Estudos-privados/brainstorm`, não para o `inbox`, que é público.
-- Buscas comuns pulam pastas ignoradas pelo Git. Para achar algo privado, procure direto em `Estudos-privados`.
+- Livro novo: PDF em `GrimorioSelado/livros`, linha em `Livros.md`, na mesma pasta, e ficha pública em `referencias`, sem citar o arquivo.
+- Ideia pessoal vai para `GrimorioSelado/brainstorm`, não para o `inbox`, que é público.
+- Buscas comuns pulam pastas ignoradas pelo Git. Para achar algo privado, procure direto em `GrimorioSelado`.
 
 ## Organização
 - Nota nova: ligue à área, às notas relacionadas e acrescente na lista "Por tema" da área.

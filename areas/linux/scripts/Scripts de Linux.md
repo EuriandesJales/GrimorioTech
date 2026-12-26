@@ -24,7 +24,7 @@ tags:
 
 ## Projetos que cresceram
 
-- [linux-bootstrap](https://github.com/EuriandesJales/linux-bootstrap): preparação de ambiente de desenvolvimento
+- [KitMagoLinux](https://github.com/EuriandesJales/KitMagoLinux): preparação de ambiente de desenvolvimento
 - [ProtegoLinux](https://github.com/EuriandesJales/ProtegoLinux): instalação e configuração de segurança
 
 ## Ligações

@@ -1,4 +1,4 @@
-# 🚀 Estudos
+# 🚀 GrimorioTech
 
 Oi! Que bom ter você por aqui. 😄
 
